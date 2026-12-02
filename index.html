@@ -271,6 +271,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
       transition: opacity 0.35s ease;
     }
@@ -549,14 +550,14 @@
 
     (function () {
       const slides = [
-        { src: '1.jpg', text: 'El inicio de lo que hoy celebro contigo.' },
-        { src: '2.jpg', text: 'Instantes sencillos que se quedan guardados.' },
-        { src: '3.jpg', text: 'Risas compartidas y días con mucha calma.' },
-        { src: '4.jpg', text: 'Donde lo simple se siente extraordinario.' },
-        { src: '5.jpg', text: 'Cada paso juntos tiene su propio brillo.' },
-        { src: '6.jpg', text: 'Recuerdos que me encanta revivir.' },
-        { src: '7.jpg', text: 'Crecemos y construimos día tras día.' },
-        { src: '8.jpg', text: 'Por un 20♾️ a tu lado, Jhonney Andreina.' }
+        { src: '1.jpg', pos: 'center 20%', text: 'El inicio de lo que hoy celebro contigo.' },
+        { src: '2.jpg', pos: 'center 20%', text: 'Instantes sencillos que se quedan guardados.' },
+        { src: '3.jpg', pos: 'center 20%', text: 'Risas compartidas y días con mucha calma.' },
+        { src: '4.jpg', pos: 'center 20%', text: 'Donde lo simple se siente extraordinario.' },
+        { src: '5.jpg', pos: 'center 20%', text: 'Cada paso juntos tiene su propio brillo.' },
+        { src: '6.jpg', pos: 'center 20%', text: 'Recuerdos que me encanta revivir.' },
+        { src: '7.jpg', pos: 'center 20%', text: 'Crecemos y construimos día tras día.' },
+        { src: '8.jpg', pos: 'center 20%', text: 'Por un 20♾️ a tu lado, Jhonney Andreina.' }
       ];
 
       let current = 0;
@@ -570,6 +571,8 @@
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
       const autoBtn = document.getElementById('autoBtn');
+
+      imgEl.style.objectPosition = slides[0].pos || 'center 20%';
 
       slides.forEach((_, idx) => {
         const dot = document.createElement('button');
@@ -590,6 +593,7 @@
         const item = slides[current];
         imgEl.classList.add('fading');
         setTimeout(() => {
+          imgEl.style.objectPosition = item.pos || 'center 20%';
           imgEl.src = item.src;
           imgEl.alt = 'Foto ' + (current + 1);
           textEl.textContent = item.text;
