@@ -34,19 +34,19 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 40px 20px 72px;
+      padding: 36px 18px 88px;
     }
 
     .hero {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 44px 28px;
+      padding: 40px 24px;
       text-align: center;
       box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .tag {
@@ -55,7 +55,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--wine-soft);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 600;
     }
 
@@ -65,13 +65,13 @@
       font-weight: 600;
       color: var(--wine);
       line-height: 1.1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .date-badge {
       font-size: 0.95rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .quote {
@@ -80,7 +80,7 @@
       font-size: clamp(1.35rem, 4vw, 1.75rem);
       color: var(--ink);
       max-width: 520px;
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
     }
 
     .counter-grid {
@@ -116,8 +116,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 32px 24px;
-      margin-bottom: 28px;
+      padding: 28px 20px 32px;
+      margin-bottom: 26px;
       box-shadow: 0 8px 24px rgba(43, 33, 30, 0.04);
     }
 
@@ -126,82 +126,143 @@
       font-size: 1.9rem;
       color: var(--wine);
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-sub {
       text-align: center;
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .video-wrap {
+    .slideshow {
       position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #140c0e;
-    }
-
-    .video-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .moments {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-
-    @media (min-width: 600px) {
-      .moments {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .moment-card {
       background: var(--bg-cream);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    .moment-card img {
+    .slide-stage {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
+      background: #ece2d4;
+      overflow: hidden;
+    }
+
+    .slide-stage img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
-      background: #ede3d5;
+      transition: opacity 0.35s ease;
     }
 
-    .moment-body {
-      padding: 16px 18px 20px;
+    .slide-stage img.fading {
+      opacity: 0.25;
     }
 
-    .moment-title {
+    .slide-counter-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(43, 33, 30, 0.72);
+      color: #fffdf9;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-caption {
+      padding: 18px 20px 14px;
+      text-align: center;
+    }
+
+    .slide-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 600;
       color: var(--wine);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .moment-text {
-      font-size: 0.92rem;
+    .slide-text {
+      font-size: 0.94rem;
       color: var(--ink);
+      min-height: 1.4em;
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 18px 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.ui-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--wine);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.ui-btn:hover {
+      background: var(--wine);
+      color: #fffdf9;
+      border-color: var(--wine);
+    }
+
+    button.ui-btn.active {
+      background: var(--wine-soft);
+      color: #fffdf9;
+      border-color: var(--wine-soft);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 18px 20px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 0;
+      background: #d5c5b3;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--wine);
     }
 
     .closing {
       text-align: center;
-      padding: 36px 24px;
+      padding: 34px 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -211,12 +272,61 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
       color: var(--wine);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .closing span {
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .music-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(92, 31, 43, 0.95);
+      color: #fffdf9;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(43, 33, 30, 0.22);
+      backdrop-filter: blur(8px);
+      max-width: calc(100% - 28px);
+    }
+
+    .music-label {
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 253, 249, 0.35);
+      background: #fffdf9;
+      color: var(--wine);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #yt-bg-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
     }
   </style>
 </head>
@@ -245,86 +355,29 @@
     </header>
 
     <section class="section">
-      <h2 class="section-title">Nuestra canción</h2>
-      <p class="section-sub">“Hasta Ese Día” — Lasso (inicia en el coro, 00:53)</p>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/-aErzz-5zfI?start=53&rel=0"
-          title="Lasso - Hasta Ese Día"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </section>
-
-    <section class="section">
       <h2 class="section-title">Momentos</h2>
       <p class="section-sub">En la simplicidad está la magia</p>
 
-      <div class="moments">
-        <article class="moment-card">
-          <img src="1.jpg" alt="Momento 1">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 1</h3>
-            <p class="moment-text">El inicio de lo que hoy celebro contigo.</p>
-          </div>
-        </article>
+      <div class="slideshow" id="slideshow">
+        <div class="slide-stage">
+          <img id="slideImg" src="1.jpg" alt="Momento 1" />
+          <div class="slide-counter-badge" id="slideCounter">1 / 8</div>
+        </div>
 
-        <article class="moment-card">
-          <img src="2.jpg" alt="Momento 2">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 2</h3>
-            <p class="moment-text">Instantes sencillos que se quedan guardados.</p>
-          </div>
-        </article>
+        <div class="slide-caption">
+          <h3 class="slide-title" id="slideTitle">Momento 1</h3>
+          <p class="slide-text" id="slideText">El inicio de lo que hoy celebro contigo.</p>
+        </div>
 
-        <article class="moment-card">
-          <img src="3.jpg" alt="Momento 3">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 3</h3>
-            <p class="moment-text">Risas compartidas y días con mucha calma.</p>
+        <div class="slide-controls">
+          <div class="btn-group">
+            <button type="button" class="ui-btn" id="prevBtn">← Anterior</button>
+            <button type="button" class="ui-btn" id="nextBtn">Siguiente →</button>
           </div>
-        </article>
+          <button type="button" class="ui-btn active" id="autoBtn">Auto: ON</button>
+        </div>
 
-        <article class="moment-card">
-          <img src="4.jpg" alt="Momento 4">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 4</h3>
-            <p class="moment-text">Donde lo simple se siente extraordinario.</p>
-          </div>
-        </article>
-
-        <article class="moment-card">
-          <img src="5.jpg" alt="Momento 5">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 5</h3>
-            <p class="moment-text">Cada paso juntos tiene su propio brillo.</p>
-          </div>
-        </article>
-
-        <article class="moment-card">
-          <img src="6.jpg" alt="Momento 6">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 6</h3>
-            <p class="moment-text">Recuerdos que me encanta revivir.</p>
-          </div>
-        </article>
-
-        <article class="moment-card">
-          <img src="7.jpg" alt="Momento 7">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 7</h3>
-            <p class="moment-text">Crecemos y construimos día tras día.</p>
-          </div>
-        </article>
-
-        <article class="moment-card">
-          <img src="8.jpg" alt="Momento 8">
-          <div class="moment-body">
-            <h3 class="moment-title">Momento 8</h3>
-            <p class="moment-text">Por muchos momentos más a tu lado, Jhonney.</p>
-          </div>
-        </article>
+        <div class="dots" id="dots" aria-label="Seleccionar foto"></div>
       </div>
     </section>
 
@@ -333,6 +386,13 @@
       <span>Con cariño, Jefftam · 12/12/2025</span>
     </footer>
   </main>
+
+  <div class="music-bar" role="region" aria-label="Música de fondo">
+    <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso (desde 00:53)</span>
+    <button type="button" class="music-btn" id="musicToggleBtn">Reproducir</button>
+  </div>
+
+  <div id="yt-bg-player"></div>
 
   <script>
     (function () {
@@ -365,6 +425,143 @@
       document.getElementById('days').textContent = days;
       document.getElementById('totalDays').textContent = totalDays;
     })();
+
+    (function () {
+      const slides = [
+        { src: '1.jpg', title: 'Momento 1', text: 'El inicio de lo que hoy celebro contigo.' },
+        { src: '2.jpg', title: 'Momento 2', text: 'Instantes sencillos que se quedan guardados.' },
+        { src: '3.jpg', title: 'Momento 3', text: 'Risas compartidas y días con mucha calma.' },
+        { src: '4.jpg', title: 'Momento 4', text: 'Donde lo simple se siente extraordinario.' },
+        { src: '5.jpg', title: 'Momento 5', text: 'Cada paso juntos tiene su propio brillo.' },
+        { src: '6.jpg', title: 'Momento 6', text: 'Recuerdos que me encanta revivir.' },
+        { src: '7.jpg', title: 'Momento 7', text: 'Crecemos y construimos día tras día.' },
+        { src: '8.jpg', title: 'Momento 8', text: 'Por muchos momentos más a tu lado, Jhonney.' }
+      ];
+
+      let current = 0;
+      let autoPlay = true;
+      let timer = null;
+
+      const imgEl = document.getElementById('slideImg');
+      const titleEl = document.getElementById('slideTitle');
+      const textEl = document.getElementById('slideText');
+      const counterEl = document.getElementById('slideCounter');
+      const dotsEl = document.getElementById('dots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const autoBtn = document.getElementById('autoBtn');
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a foto ' + (idx + 1));
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          restartAuto();
+        });
+        dotsEl.appendChild(dot);
+      });
+
+      const dotEls = Array.from(dotsEl.querySelectorAll('.dot'));
+
+      function goToSlide(index) {
+        current = (index + slides.length) % slides.length;
+        const item = slides[current];
+        imgEl.classList.add('fading');
+        setTimeout(() => {
+          imgEl.src = item.src;
+          imgEl.alt = item.title;
+          titleEl.textContent = item.title;
+          textEl.textContent = item.text;
+          counterEl.textContent = (current + 1) + ' / ' + slides.length;
+          dotEls.forEach((d, i) => d.classList.toggle('active', i === current));
+          imgEl.classList.remove('fading');
+        }, 160);
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (autoPlay) {
+          timer = setInterval(() => goToSlide(current + 1), 4000);
+        }
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function restartAuto() {
+        if (autoPlay) startAuto();
+      }
+
+      prevBtn.addEventListener('click', () => {
+        goToSlide(current - 1);
+        restartAuto();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        goToSlide(current + 1);
+        restartAuto();
+      });
+
+      autoBtn.addEventListener('click', () => {
+        autoPlay = !autoPlay;
+        autoBtn.textContent = autoPlay ? 'Auto: ON' : 'Auto: OFF';
+        autoBtn.classList.toggle('active', autoPlay);
+        if (autoPlay) startAuto();
+        else stopAuto();
+      });
+
+      startAuto();
+    })();
+
+    let ytPlayer = null;
+    let isPlaying = false;
+    const START_SECONDS = 53;
+
+    const tagScript = document.createElement('script');
+    tagScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tagScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-bg-player', {
+        videoId: '-aErzz-5zfI',
+        playerVars: {
+          start: START_SECONDS,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onStateChange: function (event) {
+            const btn = document.getElementById('musicToggleBtn');
+            const status = document.getElementById('musicStatus');
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              btn.textContent = 'Pausar';
+              status.textContent = '♪ Sonando: “Hasta Ese Día” — Lasso';
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              btn.textContent = 'Reproducir';
+              status.textContent = '♪ Pausado — “Hasta Ese Día”';
+            }
+          }
+        }
+      });
+    };
+
+    document.getElementById('musicToggleBtn').addEventListener('click', function () {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+      if (!isPlaying) {
+        ytPlayer.seekTo(START_SECONDS, true);
+        ytPlayer.playVideo();
+      } else {
+        ytPlayer.pauseVideo();
+      }
+    });
   </script>
 </body>
 </html>
