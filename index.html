@@ -29,29 +29,28 @@
       background: var(--bg-cream);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 36px 18px 88px;
+      padding: 36px 18px 92px;
     }
 
-    .hero {
+    .letter-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 40px 24px;
-      text-align: center;
+      padding: 36px 26px;
       box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
       margin-bottom: 26px;
     }
 
     .tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--wine-soft);
@@ -59,9 +58,140 @@
       font-weight: 600;
     }
 
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .letter-body p {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      color: var(--wine);
+      font-weight: 600;
+    }
+
+    .unlock-box {
+      margin-top: 24px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+
+    .unlock-label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .unlock-form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-input {
+      width: 140px;
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .code-input:focus {
+      border-color: var(--wine);
+    }
+
+    button.ui-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--wine);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.ui-btn.primary {
+      background: var(--wine);
+      color: #fffdf9;
+      border-color: var(--wine);
+      font-weight: 600;
+    }
+
+    button.ui-btn:hover {
+      background: var(--wine);
+      color: #fffdf9;
+      border-color: var(--wine);
+    }
+
+    button.ui-btn.active {
+      background: var(--wine-soft);
+      color: #fffdf9;
+      border-color: var(--wine-soft);
+    }
+
+    .unlock-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      min-height: 1.2em;
+      color: var(--wine-soft);
+    }
+
+    #unlocked-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #unlocked-content.revealed {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
+      margin-bottom: 26px;
+    }
+
     h1.names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-size: clamp(2.3rem, 7vw, 3.4rem);
       font-weight: 600;
       color: var(--wine);
       line-height: 1.1;
@@ -69,18 +199,18 @@
     }
 
     .date-badge {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-size: clamp(1.35rem, 4vw, 1.7rem);
       color: var(--ink);
       max-width: 520px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
     }
 
     .counter-grid {
@@ -116,24 +246,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 28px 20px 32px;
+      padding: 24px 20px 28px;
       margin-bottom: 26px;
       box-shadow: 0 8px 24px rgba(43, 33, 30, 0.04);
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      color: var(--wine);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
     }
 
     .slideshow {
@@ -182,16 +297,8 @@
       text-align: center;
     }
 
-    .slide-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--wine);
-      margin-bottom: 4px;
-    }
-
     .slide-text {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--ink);
       min-height: 1.4em;
     }
@@ -208,32 +315,6 @@
     .btn-group {
       display: flex;
       gap: 8px;
-    }
-
-    button.ui-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--wine);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    button.ui-btn:hover {
-      background: var(--wine);
-      color: #fffdf9;
-      border-color: var(--wine);
-    }
-
-    button.ui-btn.active {
-      background: var(--wine-soft);
-      color: #fffdf9;
-      border-color: var(--wine-soft);
     }
 
     .dots {
@@ -262,7 +343,7 @@
 
     .closing {
       text-align: center;
-      padding: 34px 24px;
+      padding: 32px 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -272,7 +353,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
       color: var(--wine);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .closing span {
@@ -281,12 +362,12 @@
     }
 
     .music-bar {
+      display: none;
       position: fixed;
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 40;
-      display: flex;
       align-items: center;
       gap: 10px;
       background: rgba(92, 31, 43, 0.95);
@@ -296,6 +377,10 @@
       box-shadow: 0 10px 28px rgba(43, 33, 30, 0.22);
       backdrop-filter: blur(8px);
       max-width: calc(100% - 28px);
+    }
+
+    .music-bar.visible {
+      display: flex;
     }
 
     .music-label {
@@ -332,62 +417,98 @@
 </head>
 <body>
   <main class="container">
-    <header class="hero">
-      <div class="tag">Nuestro Aniversario</div>
-      <h1 class="names">Jhonney &amp; Jefftam</h1>
-      <div class="date-badge">Desde el 12 de diciembre de 2025</div>
-      <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
+    <article class="letter-card" id="letterSection">
+      <div class="tag">12/12/2025</div>
+      <h2 class="letter-greeting">Jhonney Andreina,</h2>
 
-      <div class="counter-grid" aria-label="Tiempo juntos">
-        <div class="counter-box">
-          <div class="counter-num" id="months">0</div>
-          <div class="counter-label">Meses</div>
-        </div>
-        <div class="counter-box">
-          <div class="counter-num" id="days">0</div>
-          <div class="counter-label">Días</div>
-        </div>
-        <div class="counter-box">
-          <div class="counter-num" id="totalDays">0</div>
-          <div class="counter-label">Días en total</div>
-        </div>
+      <div class="letter-body">
+        <p>
+          Te Quiero es una palabra corta para decirte todo lo que siento por ti, todo lo que me haces sentir y todo lo que me haces vivir 😍. Cada día siento más cosas por ti y quiero pasar contigo todos los años que me resten de vida; lo único que importa es verte feliz y ver el brillo de esos ojitos tan bonitos. Quiero conocerte más allá, amarte y hacerte sentir la persona más amada. Cada vez que te miro siento que nuestras almas conectan con solo una mirada; para mí eres la única en la que pienso, la única que miro y roba mi atención, y siempre serás la única.
+        </p>
+        <p>
+          No eres mi primer amor ni mucho menos el primer beso o abrazo, como me hubiera gustado que hubiese sido tú mi primer amor, pero quédate en mi vida para siempre, no quiero perderte 🥺. A tu lado descubrí que el amor no es la meta, sino un viaje lleno de risas, sorpresas y retos que nos hace crecer como pareja y como personas.
+        </p>
+        <p>
+          Quiero que sepas que siempre estaré junto a ti, sin importar lo que pase. Me vas a tener a tu lado para lo bueno y, sobre todo, para lo malo, siendo ese hombre que te apoya incondicionalmente y que, cuando tengas un mal día, te aseguro que lo convertiré en un buen día. Hagamos la diferencia en un mundo lleno de "ojalá duremos toda la vida": cuidándonos, entendiéndonos, mejorando, creciendo, aprendiendo, riendo, hablando, bailando, cantando, arreglando, escuchando, perdonando, abrazando y enamorándonos cada día, en las buenas, en las malas y en las peores, para hacerlo realidad.
+        </p>
       </div>
-    </header>
 
-    <section class="section">
-      <h2 class="section-title">Momentos</h2>
-      <p class="section-sub">En la simplicidad está la magia</p>
+      <div class="letter-sign">Te Quiero — 20♾️</div>
 
-      <div class="slideshow" id="slideshow">
-        <div class="slide-stage">
-          <img id="slideImg" src="1.jpg" alt="Momento 1" />
-          <div class="slide-counter-badge" id="slideCounter">1 / 8</div>
+      <div class="unlock-box" id="unlockBox">
+        <label class="unlock-label" for="secretCodeInput">
+          Escribe <strong>1225</strong> para ver lo que hemos construido
+        </label>
+        <div class="unlock-form">
+          <input
+            type="text"
+            inputmode="numeric"
+            maxlength="4"
+            id="secretCodeInput"
+            class="code-input"
+            placeholder="••••"
+            autocomplete="off"
+          />
+          <button type="button" class="ui-btn primary" id="unlockBtn">Abrir</button>
         </div>
+        <div class="unlock-msg" id="unlockMsg"></div>
+      </div>
+    </article>
 
-        <div class="slide-caption">
-          <h3 class="slide-title" id="slideTitle">Momento 1</h3>
-          <p class="slide-text" id="slideText">El inicio de lo que hoy celebro contigo.</p>
-        </div>
+    <div id="unlocked-content">
+      <header class="hero">
+        <div class="tag">20♾️</div>
+        <h1 class="names">Jhonney &amp; Jefftam</h1>
+        <div class="date-badge">Desde el 12 de diciembre de 2025</div>
+        <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
 
-        <div class="slide-controls">
-          <div class="btn-group">
-            <button type="button" class="ui-btn" id="prevBtn">← Anterior</button>
-            <button type="button" class="ui-btn" id="nextBtn">Siguiente →</button>
+        <div class="counter-grid" aria-label="Tiempo juntos">
+          <div class="counter-box">
+            <div class="counter-num" id="months">0</div>
+            <div class="counter-label">Meses</div>
           </div>
-          <button type="button" class="ui-btn active" id="autoBtn">Auto: ON</button>
+          <div class="counter-box">
+            <div class="counter-num" id="days">0</div>
+            <div class="counter-label">Días</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="totalDays">0</div>
+            <div class="counter-label">Días en total</div>
+          </div>
         </div>
+      </header>
 
-        <div class="dots" id="dots" aria-label="Seleccionar foto"></div>
-      </div>
-    </section>
+      <section class="section" aria-label="Presentación">
+        <div class="slideshow" id="slideshow">
+          <div class="slide-stage">
+            <img id="slideImg" src="1.jpg" alt="Foto 1" />
+            <div class="slide-counter-badge" id="slideCounter">1 / 8</div>
+          </div>
 
-    <footer class="closing">
-      <p>Gracias por cada momento compartido, Jhonney.</p>
-      <span>Con cariño, Jefftam · 12/12/2025</span>
-    </footer>
+          <div class="slide-caption">
+            <p class="slide-text" id="slideText">El inicio de lo que hoy celebro contigo.</p>
+          </div>
+
+          <div class="slide-controls">
+            <div class="btn-group">
+              <button type="button" class="ui-btn" id="prevBtn">← Anterior</button>
+              <button type="button" class="ui-btn" id="nextBtn">Siguiente →</button>
+            </div>
+            <button type="button" class="ui-btn active" id="autoBtn">Auto: ON</button>
+          </div>
+
+          <div class="dots" id="dots" aria-label="Seleccionar foto"></div>
+        </div>
+      </section>
+
+      <footer class="closing">
+        <p>Gracias por todo, Jhonney Andreina.</p>
+        <span>20♾️ · Jefftam · 12/12/2025</span>
+      </footer>
+    </div>
   </main>
 
-  <div class="music-bar" role="region" aria-label="Música de fondo">
+  <div class="music-bar" id="musicBar" role="region" aria-label="Música de fondo">
     <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso (desde 00:53)</span>
     <button type="button" class="music-btn" id="musicToggleBtn">Reproducir</button>
   </div>
@@ -428,14 +549,14 @@
 
     (function () {
       const slides = [
-        { src: '1.jpg', title: 'Momento 1', text: 'El inicio de lo que hoy celebro contigo.' },
-        { src: '2.jpg', title: 'Momento 2', text: 'Instantes sencillos que se quedan guardados.' },
-        { src: '3.jpg', title: 'Momento 3', text: 'Risas compartidas y días con mucha calma.' },
-        { src: '4.jpg', title: 'Momento 4', text: 'Donde lo simple se siente extraordinario.' },
-        { src: '5.jpg', title: 'Momento 5', text: 'Cada paso juntos tiene su propio brillo.' },
-        { src: '6.jpg', title: 'Momento 6', text: 'Recuerdos que me encanta revivir.' },
-        { src: '7.jpg', title: 'Momento 7', text: 'Crecemos y construimos día tras día.' },
-        { src: '8.jpg', title: 'Momento 8', text: 'Por muchos momentos más a tu lado, Jhonney.' }
+        { src: '1.jpg', text: 'El inicio de lo que hoy celebro contigo.' },
+        { src: '2.jpg', text: 'Instantes sencillos que se quedan guardados.' },
+        { src: '3.jpg', text: 'Risas compartidas y días con mucha calma.' },
+        { src: '4.jpg', text: 'Donde lo simple se siente extraordinario.' },
+        { src: '5.jpg', text: 'Cada paso juntos tiene su propio brillo.' },
+        { src: '6.jpg', text: 'Recuerdos que me encanta revivir.' },
+        { src: '7.jpg', text: 'Crecemos y construimos día tras día.' },
+        { src: '8.jpg', text: 'Por un 20♾️ a tu lado, Jhonney Andreina.' }
       ];
 
       let current = 0;
@@ -443,7 +564,6 @@
       let timer = null;
 
       const imgEl = document.getElementById('slideImg');
-      const titleEl = document.getElementById('slideTitle');
       const textEl = document.getElementById('slideText');
       const counterEl = document.getElementById('slideCounter');
       const dotsEl = document.getElementById('dots');
@@ -471,8 +591,7 @@
         imgEl.classList.add('fading');
         setTimeout(() => {
           imgEl.src = item.src;
-          imgEl.alt = item.title;
-          titleEl.textContent = item.title;
+          imgEl.alt = 'Foto ' + (current + 1);
           textEl.textContent = item.text;
           counterEl.textContent = (current + 1) + ' / ' + slides.length;
           dotEls.forEach((d, i) => d.classList.toggle('active', i === current));
@@ -562,6 +681,41 @@
         ytPlayer.pauseVideo();
       }
     });
+
+    (function () {
+      const SECRET_CODE = '1225';
+      const input = document.getElementById('secretCodeInput');
+      const btn = document.getElementById('unlockBtn');
+      const msg = document.getElementById('unlockMsg');
+      const unlocked = document.getElementById('unlocked-content');
+      const musicBar = document.getElementById('musicBar');
+
+      function checkCode() {
+        const val = input.value.trim();
+        if (val === SECRET_CODE) {
+          msg.textContent = '';
+          unlocked.classList.add('revealed');
+          musicBar.classList.add('visible');
+          if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.seekTo(START_SECONDS, true);
+            ytPlayer.playVideo();
+          }
+          unlocked.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          msg.textContent = 'Ese código no es. Pista: 1225.';
+        }
+      }
+
+      btn.addEventListener('click', checkCode);
+      input.addEventListener('input', function () {
+        if (input.value.trim() === SECRET_CODE) {
+          checkCode();
+        }
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') checkCode();
+      });
+    })();
   </script>
 </body>
 </html>
