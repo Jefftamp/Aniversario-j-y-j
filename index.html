@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhonney &amp; Jefftam — 12/12/2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --bg-card: #fffdf9;
+      --wine: #5c1f2b;
+      --wine-soft: #8a3848;
+      --ink: #2b211e;
+      --muted: #6e5e59;
+      --border: #e6dcd0;
+      --gold-soft: #c7a47c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    /* Encabezado */
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wine-soft);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1.names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .date-badge {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      color: var(--ink);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    /* Contador */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .counter-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .counter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.1;
+    }
+
+    .counter-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Secciones */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(43, 33, 30, 0.04);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    /* Reproductor */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #140c0e;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Galería de momentos */
+    .moments {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .moments {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .moment-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .moment-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #ede3d5;
+    }
+
+    .moment-body {
+      padding: 16px 18px 20px;
+    }
+
+    .moment-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .moment-text {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    /* Cierre */
+    .closing {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .closing p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+
+    .closing span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Portada -->
+    <header class="hero">
+      <div class="tag">Nuestro Aniversario</div>
+      <h1 class="names">Jhonney &amp; Jefftam</h1>
+      <div class="date-badge">Desde el 12 de diciembre de 2025</div>
+      <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
+
+      <div class="counter-grid" aria-label="Tiempo juntos">
+        <div class="counter-box">
+          <div class="counter-num" id="months">0</div>
+          <div class="counter-label">Meses</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="days">0</div>
+          <div class="counter-label">Días</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="totalDays">0</div>
+          <div class="counter-label">Días en total</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canción -->
+    <section class="section">
+      <h2 class="section-title">Nuestra canción</h2>
+      <p class="section-sub">“Hasta Ese Día” — Lasso (inicia en el coro, 00:53)</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/-aErzz-5zfI?start=53&rel=0"
+          title="Lasso - Hasta Ese Día"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Momentos -->
+    <section class="section">
+      <h2 class="section-title">Momentos</h2>
+      <p class="section-sub">Pequeños instantes que lo dicen todo</p>
+
+      <div class="moments">
+        <!-- Cambia src="img/foto1.jpg" por el nombre real de tu foto -->
+        <article class="moment-card">
+          <img src="img/foto1.jpg" alt="Momento 1">
+          <div class="moment-body">
+            <h3 class="moment-title">El comienzo</h3>
+            <p class="moment-text">Donde todo empezó sin complicaciones, pero con toda la certeza.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <img src="img/foto2.jpg" alt="Momento 2">
+          <div class="moment-body">
+            <h3 class="moment-title">Lo cotidiano</h3>
+            <p class="moment-text">Risas tranquilas, miradas cómplices y días que se sienten ligeros.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <img src="img/foto3.jpg" alt="Momento 3">
+          <div class="moment-body">
+            <h3 class="moment-title">Caminar juntos</h3>
+            <p class="moment-text">Apoyarnos en lo simple y disfrutar cada paso del camino.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <img src="img/foto4.jpg" alt="Momento 4">
+          <div class="moment-body">
+            <h3 class="moment-title">Lo que viene</h3>
+            <p class="moment-text">Seguir sumando recuerdos, uno a uno, a nuestra manera.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dedicatoria final -->
+    <footer class="closing">
+      <p>Gracias por cada momento compartido, Jhonney.</p>
+      <span>Con cariño, Jefftam · 12/12/2025</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const startDate = new Date(2025, 11, 12); // 12 de diciembre de 2025 (mes 11 en JS)
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffMs = Math.max(0, today - startDate);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      let months =
+        (today.getFullYear() - startDate.getFullYear()) * 12 +
+        (today.getMonth() - startDate.getMonth());
+      let anchor = new Date(
+        startDate.getFullYear(),
+        startDate.getMonth() + months,
+        startDate.getDate()
+      );
+      if (anchor > today) {
+        months = Math.max(0, months - 1);
+        anchor = new Date(
+          startDate.getFullYear(),
+          startDate.getMonth() + months,
+          startDate.getDate()
+        );
+      }
+      const days = Math.max(0, Math.floor((today - anchor) / (1000 * 60 * 60 * 24)));
+
+      document.getElementById('months').textContent = months;
+      document.getElementById('days').textContent = days;
+      document.getElementById('totalDays').textContent = totalDays;
+    })();
+  </script>
+</body>
+</html>
