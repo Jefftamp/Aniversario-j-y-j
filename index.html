@@ -36,7 +36,7 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 36px 18px 92px;
+      padding: 36px 18px 96px;
     }
 
     .letter-card {
@@ -362,11 +362,56 @@
       font-size: 2.1rem;
       font-weight: 600;
       color: var(--wine);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       line-height: 1.15;
     }
 
-    .closing span {
+    .secret-song-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--wine);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .secret-song-trigger:hover,
+    .secret-song-trigger.active {
+      background: var(--wine);
+      color: #fffdf9;
+      border-color: var(--wine);
+    }
+
+    .bonus-note {
+      display: none;
+      margin: 18px auto 0;
+      max-width: 480px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--wine);
+      line-height: 1.45;
+    }
+
+    .bonus-note.visible {
+      display: block;
+    }
+
+    .closing-meta {
+      display: block;
+      margin-top: 14px;
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -516,13 +561,22 @@
           Sin dudarlo, te elijo hoy y cada día para seguir mirando en la misma dirección.
         </p>
         <div class="closing-love">Te amo, Jhonney Andreina ❤️</div>
-        <span>20♾️ · Jefftam · 12/12/2025</span>
+
+        <button type="button" class="secret-song-trigger" id="untilBtn">
+          ♪ 20♾️ · Toca aquí
+        </button>
+
+        <div class="bonus-note" id="bonusNote">
+          “Nunca volvería a enamorarme hasta que te encontré.”
+        </div>
+
+        <span class="closing-meta">20♾️ · Jefftam · 12/12/2025</span>
       </footer>
     </div>
   </main>
 
   <div class="music-bar" id="musicBar" role="region" aria-label="Música de fondo">
-    <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso (desde 00:53)</span>
+    <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso</span>
     <button type="button" class="music-btn" id="musicToggleBtn">Reproducir</button>
   </div>
 
@@ -651,34 +705,67 @@
       startAuto();
     })();
 
+    const SONGS = {
+      lasso: {
+        videoId: '-aErzz-5zfI',
+        start: 53,
+        title: '“Hasta Ese Día” — Lasso'
+      },
+      until: {
+        videoId: 'GxldQ9eX2wo',
+        start: 56,
+        title: '“Until I Found You” — Stephen Sanchez'
+      }
+    };
+
     let ytPlayer = null;
     let isPlaying = false;
-    const START_SECONDS = 53;
+    let activeSongKey = 'lasso';
 
     const tagScript = document.createElement('script');
     tagScript.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(tagScript);
 
+    function updateMusicUI(playing) {
+      const btn = document.getElementById('musicToggleBtn');
+      const status = document.getElementById('musicStatus');
+      const song = SONGS[activeSongKey];
+      if (playing) {
+        btn.textContent = 'Pausar';
+        status.textContent = '♪ Sonando: ' + song.title;
+      } else {
+        btn.textContent = 'Reproducir';
+        status.textContent = '♪ Pausado — ' + song.title;
+      }
+    }
+
+    function playSong(key) {
+      const song = SONGS[key];
+      if (!song) return;
+      activeSongKey = key;
+      if (!ytPlayer || typeof ytPlayer.loadVideoById !== 'function') return;
+      ytPlayer.loadVideoById({
+        videoId: song.videoId,
+        startSeconds: song.start
+      });
+    }
+
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player('yt-bg-player', {
-        videoId: '-aErzz-5zfI',
+        videoId: SONGS.lasso.videoId,
         playerVars: {
-          start: START_SECONDS,
+          start: SONGS.lasso.start,
           rel: 0,
           playsinline: 1
         },
         events: {
           onStateChange: function (event) {
-            const btn = document.getElementById('musicToggleBtn');
-            const status = document.getElementById('musicStatus');
             if (event.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
-              btn.textContent = 'Pausar';
-              status.textContent = '♪ Sonando: “Hasta Ese Día” — Lasso';
+              updateMusicUI(true);
             } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
               isPlaying = false;
-              btn.textContent = 'Reproducir';
-              status.textContent = '♪ Pausado — “Hasta Ese Día”';
+              updateMusicUI(false);
             }
           }
         }
@@ -688,11 +775,17 @@
     document.getElementById('musicToggleBtn').addEventListener('click', function () {
       if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
       if (!isPlaying) {
-        ytPlayer.seekTo(START_SECONDS, true);
         ytPlayer.playVideo();
       } else {
         ytPlayer.pauseVideo();
       }
+    });
+
+    document.getElementById('untilBtn').addEventListener('click', function () {
+      const note = document.getElementById('bonusNote');
+      note.classList.add('visible');
+      this.classList.add('active');
+      playSong('until');
     });
 
     (function () {
@@ -709,10 +802,7 @@
           msg.textContent = '';
           unlocked.classList.add('revealed');
           musicBar.classList.add('visible');
-          if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-            ytPlayer.seekTo(START_SECONDS, true);
-            ytPlayer.playVideo();
-          }
+          playSong('lasso');
           unlocked.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           msg.textContent = 'Aún no coincide, revisa nuestra fecha especial.';
