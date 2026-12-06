@@ -14,7 +14,6 @@
       --bg-card: #fffdf9;
       --wine: #5c1f2b;
       --wine-soft: #8a3848;
-      --accent-warm: #c95b38;
       --ink: #2b211e;
       --muted: #6e5e59;
       --border: #e6dcd0;
@@ -32,13 +31,21 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 32px 18px 96px;
+      padding: 36px 18px 92px;
+    }
+
+    .letter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 26px;
+      box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
+      margin-bottom: 26px;
     }
 
     .tag {
@@ -51,101 +58,9 @@
       font-weight: 600;
     }
 
-    /* Portada inicial con corazón y botón esquivo */
-    .heart-gate-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 24px 32px;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
-      margin-bottom: 24px;
-    }
-
-    .big-heart {
-      font-size: 4.4rem;
-      line-height: 1;
-      color: var(--accent-warm);
-      margin: 8px 0 14px;
-      display: inline-block;
-      animation: pulseHeart 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseHeart {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
-    .gate-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 7vw, 3rem);
-      font-weight: 600;
-      color: var(--wine);
-      line-height: 1.12;
-      margin-bottom: 18px;
-    }
-
-    .chase-arena {
-      position: relative;
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 6px auto 10px;
-      max-width: 420px;
-    }
-
-    .chase-btn {
-      appearance: none;
-      border: 0;
-      background: var(--accent-warm);
-      color: #fffdf9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.96rem;
-      font-weight: 600;
-      padding: 12px 26px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(201, 91, 56, 0.28);
-      transition: transform 0.22s ease, background 0.2s ease;
-      position: relative;
-    }
-
-    .chase-btn:hover {
-      background: var(--wine);
-    }
-
-    .gate-hint {
-      font-size: 0.84rem;
-      color: var(--muted);
-      min-height: 1.3em;
-    }
-
-    #main-story {
-      display: none;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    #main-story.revealed {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .letter-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 26px;
-      box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
-      margin-bottom: 24px;
-    }
-
     .letter-greeting {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-size: clamp(2rem, 6vw, 2.8rem);
       font-weight: 600;
       color: var(--wine);
       line-height: 1.15;
@@ -160,7 +75,7 @@
     }
 
     .letter-sign {
-      margin-top: 20px;
+      margin-top: 22px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       font-family: 'Cormorant Garamond', serif;
@@ -170,7 +85,7 @@
     }
 
     .unlock-box {
-      margin-top: 22px;
+      margin-top: 24px;
       background: var(--bg-cream);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -193,12 +108,12 @@
     }
 
     .code-input {
-      width: 140px;
+      width: 148px;
       text-align: center;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 600;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.25em;
       padding: 10px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -268,15 +183,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 34px 24px;
+      padding: 36px 24px;
       text-align: center;
       box-shadow: 0 12px 35px rgba(92, 31, 43, 0.06);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     h1.names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.3rem, 7vw, 3.35rem);
+      font-size: clamp(2.3rem, 7vw, 3.4rem);
       font-weight: 600;
       color: var(--wine);
       line-height: 1.1;
@@ -286,24 +201,30 @@
     .date-badge {
       font-size: 0.94rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.35rem, 4vw, 1.65rem);
+      font-size: clamp(1.35rem, 4vw, 1.7rem);
       color: var(--ink);
       max-width: 520px;
-      margin: 0 auto 22px;
+      margin: 0 auto 24px;
     }
 
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      max-width: 440px;
+      max-width: 480px;
       margin: 0 auto;
+    }
+
+    @media (max-width: 440px) {
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .counter-box {
@@ -315,10 +236,11 @@
 
     .counter-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 600;
       color: var(--wine);
       line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
 
     .counter-label {
@@ -332,7 +254,7 @@
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 24px 20px 28px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       box-shadow: 0 8px 24px rgba(43, 33, 30, 0.04);
     }
 
@@ -427,73 +349,19 @@
       background: var(--wine);
     }
 
-    /* Sobre interactivo y cierre */
-    .envelope-box {
-      background: linear-gradient(180deg, #f9efe0 0%, #f1e1ca 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 20px;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .seal-btn {
-      appearance: none;
-      border: 0;
-      background: var(--accent-warm);
-      color: #fffdf9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 12px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(201, 91, 56, 0.25);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .seal-btn:hover {
-      background: var(--wine);
-      transform: translateY(-1px);
-    }
-
-    .envelope-letter {
-      display: none;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px dashed #d6c3ab;
-      animation: fadeUp 0.4s ease;
-    }
-
-    .envelope-letter.open {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .envelope-letter p {
-      font-size: 0.96rem;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .question-prompt {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--wine);
-      margin-bottom: 12px;
-    }
-
     .closing {
       text-align: center;
-      padding: 28px 22px;
+      padding: 34px 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
+    }
+
+    .closing-sub {
+      font-size: 0.96rem;
+      color: var(--ink);
+      max-width: 520px;
+      margin: 0 auto 14px;
     }
 
     .closing-love {
@@ -510,35 +378,6 @@
       color: var(--muted);
     }
 
-    /* Lluvia de corazones */
-    .hearts-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 50;
-    }
-
-    .floating-heart {
-      position: fixed;
-      bottom: -30px;
-      color: var(--accent-warm);
-      user-select: none;
-      animation: floatUp linear forwards;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.85) rotate(0deg);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(-108vh) scale(1.15) rotate(18deg);
-        opacity: 0;
-      }
-    }
-
-    /* Barra de música (solo Lasso) */
     .music-bar {
       display: none;
       position: fixed;
@@ -594,277 +433,166 @@
   </style>
 </head>
 <body>
-  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
-
   <main class="container">
-    <!-- Corazón inicial con botón que se mueve un par de veces y al tocarlo inicia la canción automáticamente -->
-    <section class="heart-gate-card" id="heartGate">
+    <article class="letter-card" id="letterSection">
       <div class="tag">12/12/2025</div>
-      <div class="big-heart" aria-hidden="true">♥</div>
-      <h2 class="gate-title">Para ti, Jhonney Andreina</h2>
+      <h2 class="letter-greeting">Jhonney Andreina,</h2>
 
-      <div class="chase-arena" id="chaseArena">
-        <button type="button" class="chase-btn" id="chaseBtn">Toca aquí ♥</button>
+      <div class="letter-body">
+        <p>
+          Día a día agradezco haber cruzado mi camino con una mujer maravillosa como tú. A veces me cuesta expresar todo lo que siento, no porque no lo sienta, sino porque las palabras se quedan cortas para todo lo que me haces vivir 😍. Me gustas por lo que eres, por tu forma de ser, por tu sonrisa que ilumina incluso mis días más grises y por ser esa persona que, en los momentos difíciles, sabe decirme que las cosas van a estar bien y tranquilizarme.
+        </p>
+        <p>
+          Contigo aprendí que el amor no es perfecto, sino real: no es depender, es elegir; no es no tener miedo, sino avanzar con miedo; no es no tener problemas, sino tener a la persona correcta con quien enfrentarlos. No busco una historia perfecta, solo quiero seguir escribiendo esta contigo, con risas, bromas, dramas, abrazos, errores y con cada "vamos a salir" donde lo esencial se siente sin necesidad de grandes cosas.
+        </p>
+        <p>
+          Quiero que sepas que siempre estaré a tu lado, en las buenas, en las malas y en las peores, apoyándote y convirtiendo tus malos días en buenos días. Me gustó mucho esa idea de no mirar solo el uno al otro, sino mirar juntos en la misma dirección: caminar de la mano hacia el futuro, cuidándonos, mejorando y haciéndonos realidad el "toda la vida" cada día.
+        </p>
       </div>
-      <div class="gate-hint" id="gateHint">Intenta tocar el botón...</div>
-    </section>
 
-    <div id="main-story">
-      <article class="letter-card" id="letterSection">
+      <div class="letter-sign">Te Quiero — 20♾️</div>
+
+      <div class="unlock-box" id="unlockBox">
+        <label class="unlock-label" for="secretCodeInput">
+          Escribe nuestro aniversario para ver lo que hemos construido
+        </label>
+        <div class="unlock-form">
+          <input
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            id="secretCodeInput"
+            class="code-input"
+            placeholder="••••"
+            autocomplete="off"
+          />
+          <button type="button" class="ui-btn primary" id="unlockBtn">Abrir</button>
+        </div>
+        <div class="unlock-msg" id="unlockMsg"></div>
+      </div>
+    </article>
+
+    <div id="unlocked-content">
+      <header class="hero">
         <div class="tag">20♾️</div>
-        <h2 class="letter-greeting">Jhonney Andreina,</h2>
+        <h1 class="names">Jhonney &amp; Jefftam</h1>
+        <div class="date-badge">Desde el 12 de diciembre de 2025</div>
+        <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
 
-        <div class="letter-body">
-          <p>
-            Día a día agradezco haber cruzado mi camino con una mujer maravillosa como tú. A veces me cuesta expresar todo lo que siento, no porque no lo sienta, sino porque las palabras se quedan cortas para todo lo que me haces vivir 😍. Me gustas por lo que eres, por tu forma de ser, por tu sonrisa que ilumina incluso mis días más grises y por ser esa persona que, en los momentos difíciles, sabe decirme que las cosas van a estar bien y tranquilizarme.
-          </p>
-          <p>
-            Contigo aprendí que el amor no es perfecto, sino real: no es depender, es elegir; no es no tener miedo, sino avanzar con miedo; no es no tener problemas, sino tener a la persona correcta con quien enfrentarlos. No busco una historia perfecta, solo quiero seguir escribiendo esta contigo, con risas, bromas, dramas, abrazos, errores y con cada "vamos a salir" donde lo esencial se siente sin necesidad de grandes cosas.
-          </p>
-          <p>
-            Quiero que sepas que siempre estaré a tu lado, en las buenas, en las malas y en las peores, apoyándote y convirtiendo tus malos días en buenos días. Me gustó mucho esa idea de no mirar solo el uno al otro, sino mirar juntos en la misma dirección: caminar de la mano hacia el futuro, cuidándonos, mejorando y haciéndonos realidad el "toda la vida" cada día.
-          </p>
+        <div class="counter-grid" aria-label="Tiempo juntos">
+          <div class="counter-box">
+            <div class="counter-num" id="months">0</div>
+            <div class="counter-label">Meses</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="days">0</div>
+            <div class="counter-label">Días</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="totalDays">0</div>
+            <div class="counter-label">Días en total</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="minutes">0</div>
+            <div class="counter-label">Minutos</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num" id="seconds">0</div>
+            <div class="counter-label">Segundos</div>
+          </div>
         </div>
+      </header>
 
-        <div class="letter-sign">Te Quiero — 20♾️</div>
-
-        <div class="unlock-box" id="unlockBox">
-          <label class="unlock-label" for="secretCodeInput">
-            Escribe nuestro aniversario para ver lo que hemos construido
-          </label>
-          <div class="unlock-form">
-            <input
-              type="text"
-              inputmode="numeric"
-              maxlength="4"
-              id="secretCodeInput"
-              class="code-input"
-              placeholder="••••"
-              autocomplete="off"
-            />
-            <button type="button" class="ui-btn primary" id="unlockBtn">Abrir</button>
+      <section class="section" aria-label="Presentación">
+        <div class="slideshow" id="slideshow">
+          <div class="slide-stage">
+            <img id="slideImg" src="3.jpg" alt="Foto 1" />
+            <div class="slide-counter-badge" id="slideCounter">1 / 8</div>
           </div>
-          <div class="unlock-msg" id="unlockMsg"></div>
+
+          <div class="slide-caption">
+            <p class="slide-text" id="slideText">El inicio de lo que hoy celebro contigo.</p>
+          </div>
+
+          <div class="slide-controls">
+            <div class="btn-group">
+              <button type="button" class="ui-btn" id="prevBtn">← Anterior</button>
+              <button type="button" class="ui-btn" id="nextBtn">Siguiente →</button>
+            </div>
+            <button type="button" class="ui-btn active" id="autoBtn">Auto: ON</button>
+          </div>
+
+          <div class="dots" id="dots" aria-label="Seleccionar foto"></div>
         </div>
-      </article>
+      </section>
 
-      <div id="unlocked-content">
-        <header class="hero">
-          <div class="tag">20♾️</div>
-          <h1 class="names">Jhonney &amp; Jefftam</h1>
-          <div class="date-badge">Desde el 12 de diciembre de 2025</div>
-          <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
-
-          <div class="counter-grid" aria-label="Tiempo juntos">
-            <div class="counter-box">
-              <div class="counter-num" id="months">0</div>
-              <div class="counter-label">Meses</div>
-            </div>
-            <div class="counter-box">
-              <div class="counter-num" id="days">0</div>
-              <div class="counter-label">Días</div>
-            </div>
-            <div class="counter-box">
-              <div class="counter-num" id="totalDays">0</div>
-              <div class="counter-label">Días en total</div>
-            </div>
-          </div>
-        </header>
-
-        <section class="section" aria-label="Presentación">
-          <div class="slideshow" id="slideshow">
-            <div class="slide-stage">
-              <img id="slideImg" src="3.jpg" alt="Foto 1" />
-              <div class="slide-counter-badge" id="slideCounter">1 / 8</div>
-            </div>
-
-            <div class="slide-caption">
-              <p class="slide-text" id="slideText">El inicio de lo que hoy celebro contigo.</p>
-            </div>
-
-            <div class="slide-controls">
-              <div class="btn-group">
-                <button type="button" class="ui-btn" id="prevBtn">← Anterior</button>
-                <button type="button" class="ui-btn" id="nextBtn">Siguiente →</button>
-              </div>
-              <button type="button" class="ui-btn active" id="autoBtn">Auto: ON</button>
-            </div>
-
-            <div class="dots" id="dots" aria-label="Seleccionar foto"></div>
-          </div>
-        </section>
-
-        <section class="section" aria-label="Detalle final">
-          <div class="envelope-box">
-            <button type="button" class="seal-btn" id="openEnvelopeBtn">
-              ♥ Hay algo dentro para ti
-            </button>
-
-            <div class="envelope-letter" id="envelopeLetter">
-              <p>
-                Hoy celebramos todo lo que hemos vivido, pero sobre todo todo lo que aún nos queda por vivir. Sin dudarlo, te elijo hoy y cada día para seguir mirando en la misma dirección.
-              </p>
-              <div class="question-prompt">¿Te gustaría seguir escribiendo nuestra historia?</div>
-              <button type="button" class="seal-btn" id="yesForeverBtn">Sí, quiero ♥</button>
-            </div>
-          </div>
-
-          <footer class="closing">
-            <div class="closing-love">Te amo, Jhonney Andreina ❤️</div>
-            <span>20♾️ · Jefftam · 12/12/2025</span>
-          </footer>
-        </section>
-      </div>
+      <footer class="closing">
+        <p class="closing-sub">
+          Sin dudarlo, te elijo hoy y cada día para seguir mirando en la misma dirección.
+        </p>
+        <div class="closing-love">Te amo, Jhonney Andreina ❤️</div>
+        <span>20♾️ · Jefftam · 12/12/2025</span>
+      </footer>
     </div>
   </main>
 
   <div class="music-bar" id="musicBar" role="region" aria-label="Música de fondo">
     <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso (desde 00:53)</span>
-    <button type="button" class="music-btn" id="musicToggleBtn">Pausar</button>
+    <button type="button" class="music-btn" id="musicToggleBtn">Reproducir</button>
   </div>
 
   <div id="yt-bg-player"></div>
 
   <script>
-    const LASSO_VIDEO_ID = '-aErzz-5zfI';
-    const START_SECONDS = 53;
-    let ytPlayer = null;
-    let isPlaying = false;
-    let wantsAutoplay = false;
-
-    const tagScript = document.createElement('script');
-    tagScript.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tagScript);
-
-    function startLassoMusic() {
-      wantsAutoplay = true;
-      document.getElementById('musicBar').classList.add('visible');
-      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-        ytPlayer.loadVideoById({
-          videoId: LASSO_VIDEO_ID,
-          startSeconds: START_SECONDS
-        });
-      }
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('yt-bg-player', {
-        videoId: LASSO_VIDEO_ID,
-        playerVars: {
-          start: START_SECONDS,
-          rel: 0,
-          playsinline: 1
-        },
-        events: {
-          onReady: function () {
-            if (wantsAutoplay) {
-              ytPlayer.seekTo(START_SECONDS, true);
-              ytPlayer.playVideo();
-            }
-          },
-          onStateChange: function (event) {
-            const btn = document.getElementById('musicToggleBtn');
-            const status = document.getElementById('musicStatus');
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              btn.textContent = 'Pausar';
-              status.textContent = '♪ Sonando: “Hasta Ese Día” — Lasso';
-            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-              isPlaying = false;
-              btn.textContent = 'Reproducir';
-              status.textContent = '♪ Pausado — “Hasta Ese Día”';
-            }
-          }
-        }
-      });
-    };
-
-    document.getElementById('musicToggleBtn').addEventListener('click', function () {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-      if (!isPlaying) {
-        ytPlayer.playVideo();
-      } else {
-        ytPlayer.pauseVideo();
-      }
-    });
-
-    /* Corazón inicial con botón que se escapa 2 veces y al tocarlo revela y reproduce */
     (function () {
-      const chaseBtn = document.getElementById('chaseBtn');
-      const hint = document.getElementById('gateHint');
-      const mainStory = document.getElementById('main-story');
-      let dodges = 0;
+      const startDate = new Date(2025, 11, 12, 0, 0, 0);
+      const monthsEl = document.getElementById('months');
+      const daysEl = document.getElementById('days');
+      const totalDaysEl = document.getElementById('totalDays');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
 
-      const offsets = [
-        { x: 64, y: -14, label: '¡Muy lento! ♥', msg: 'Casi... intenta de nuevo' },
-        { x: -64, y: 12, label: '¡Bueno, bueno... ♥', msg: 'Ahora sí, tócalo' }
-      ];
+      function updateClock() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const startDay = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
 
-      function revealStory() {
-        mainStory.classList.add('revealed');
-        startLassoMusic();
-        setTimeout(() => {
-          document.getElementById('letterSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
-      }
+        const diffMs = Math.max(0, now - startDate);
+        const totalDays = Math.max(0, Math.floor((today - startDay) / (1000 * 60 * 60 * 24)));
 
-      chaseBtn.addEventListener('pointerenter', function () {
-        if (dodges < offsets.length) {
-          const step = offsets[dodges];
-          dodges += 1;
-          chaseBtn.style.transform = `translate(${step.x}px, ${step.y}px)`;
-          chaseBtn.textContent = step.label;
-          hint.textContent = step.msg;
-        }
-      });
-
-      chaseBtn.addEventListener('click', function () {
-        if (dodges < offsets.length) {
-          const step = offsets[dodges];
-          dodges += 1;
-          chaseBtn.style.transform = `translate(${step.x}px, ${step.y}px)`;
-          chaseBtn.textContent = step.label;
-          hint.textContent = step.msg;
-          return;
-        }
-        chaseBtn.style.transform = 'translate(0, 0)';
-        revealStory();
-      });
-    })();
-
-    /* Contador desde 12/12/2025 */
-    (function () {
-      const startDate = new Date(2025, 11, 12);
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const diffMs = Math.max(0, today - startDate);
-      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-      let months =
-        (today.getFullYear() - startDate.getFullYear()) * 12 +
-        (today.getMonth() - startDate.getMonth());
-      let anchor = new Date(
-        startDate.getFullYear(),
-        startDate.getMonth() + months,
-        startDate.getDate()
-      );
-      if (anchor > today) {
-        months = Math.max(0, months - 1);
-        anchor = new Date(
-          startDate.getFullYear(),
-          startDate.getMonth() + months,
-          startDate.getDate()
+        let months =
+          (today.getFullYear() - startDay.getFullYear()) * 12 +
+          (today.getMonth() - startDay.getMonth());
+        let anchor = new Date(
+          startDay.getFullYear(),
+          startDay.getMonth() + months,
+          startDay.getDate()
         );
-      }
-      const days = Math.max(0, Math.floor((today - anchor) / (1000 * 60 * 60 * 24)));
+        if (anchor > today) {
+          months = Math.max(0, months - 1);
+          anchor = new Date(
+            startDay.getFullYear(),
+            startDay.getMonth() + months,
+            startDay.getDate()
+          );
+        }
+        const days = Math.max(0, Math.floor((today - anchor) / (1000 * 60 * 60 * 24)));
 
-      document.getElementById('months').textContent = months;
-      document.getElementById('days').textContent = days;
-      document.getElementById('totalDays').textContent = totalDays;
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const seconds = totalSeconds % 60;
+        const minutes = Math.floor(totalSeconds / 60) % 60;
+
+        monthsEl.textContent = months;
+        daysEl.textContent = days;
+        totalDaysEl.textContent = totalDays;
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
     })();
 
-    /* Presentación de 8 fotos sin recortes, iniciando con 3.jpg */
     (function () {
       const slides = [
         { src: '3.jpg', text: 'El inicio de lo que hoy celebro contigo.' },
@@ -956,20 +684,66 @@
       startAuto();
     })();
 
-    /* Desbloqueo con código 1225 */
+    let ytPlayer = null;
+    let isPlaying = false;
+    const START_SECONDS = 53;
+
+    const tagScript = document.createElement('script');
+    tagScript.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tagScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('yt-bg-player', {
+        videoId: '-aErzz-5zfI',
+        playerVars: {
+          start: START_SECONDS,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onStateChange: function (event) {
+            const btn = document.getElementById('musicToggleBtn');
+            const status = document.getElementById('musicStatus');
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              btn.textContent = 'Pausar';
+              status.textContent = '♪ Sonando: “Hasta Ese Día” — Lasso';
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              btn.textContent = 'Reproducir';
+              status.textContent = '♪ Pausado — “Hasta Ese Día”';
+            }
+          }
+        }
+      });
+    };
+
+    document.getElementById('musicToggleBtn').addEventListener('click', function () {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
+      if (!isPlaying) {
+        ytPlayer.seekTo(START_SECONDS, true);
+        ytPlayer.playVideo();
+      } else {
+        ytPlayer.pauseVideo();
+      }
+    });
+
     (function () {
       const SECRET_CODE = '1225';
       const input = document.getElementById('secretCodeInput');
       const btn = document.getElementById('unlockBtn');
       const msg = document.getElementById('unlockMsg');
       const unlocked = document.getElementById('unlocked-content');
+      const musicBar = document.getElementById('musicBar');
 
       function checkCode() {
         const val = input.value.trim();
         if (val === SECRET_CODE) {
           msg.textContent = '';
           unlocked.classList.add('revealed');
-          if (!isPlaying && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+          musicBar.classList.add('visible');
+          if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.seekTo(START_SECONDS, true);
             ytPlayer.playVideo();
           }
           unlocked.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -986,42 +760,6 @@
       });
       input.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') checkCode();
-      });
-    })();
-
-    /* Sobre final y lluvia de corazones */
-    (function () {
-      const openBtn = document.getElementById('openEnvelopeBtn');
-      const letter = document.getElementById('envelopeLetter');
-      const yesBtn = document.getElementById('yesForeverBtn');
-      const layer = document.getElementById('heartsLayer');
-
-      function spawnHearts() {
-        const symbols = ['♥', '❤', '♡'];
-        for (let i = 0; i < 24; i++) {
-          setTimeout(() => {
-            const h = document.createElement('span');
-            h.className = 'floating-heart';
-            h.textContent = symbols[i % symbols.length];
-            h.style.left = Math.random() * 94 + 'vw';
-            h.style.fontSize = (18 + Math.random() * 18) + 'px';
-            h.style.animationDuration = (2.8 + Math.random() * 1.8) + 's';
-            layer.appendChild(h);
-            setTimeout(() => h.remove(), 4800);
-          }, i * 90);
-        }
-      }
-
-      openBtn.addEventListener('click', function () {
-        letter.classList.add('open');
-        openBtn.textContent = '♥ Abierto para ti';
-        spawnHearts();
-      });
-
-      yesBtn.addEventListener('click', function () {
-        spawnHearts();
-        yesBtn.textContent = '¡Para siempre, 20♾️!';
-        document.querySelector('.closing').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     })();
   </script>
