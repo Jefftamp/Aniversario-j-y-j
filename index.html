@@ -215,16 +215,10 @@
 
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      max-width: 480px;
+      max-width: 340px;
       margin: 0 auto;
-    }
-
-    @media (max-width: 440px) {
-      .counter-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     .counter-box {
@@ -489,10 +483,6 @@
             <div class="counter-label">Días</div>
           </div>
           <div class="counter-box">
-            <div class="counter-num" id="totalDays">0</div>
-            <div class="counter-label">Días en total</div>
-          </div>
-          <div class="counter-box">
             <div class="counter-num" id="minutes">0</div>
             <div class="counter-label">Minutos</div>
           </div>
@@ -548,7 +538,6 @@
       const startDate = new Date(2025, 11, 12, 0, 0, 0);
       const monthsEl = document.getElementById('months');
       const daysEl = document.getElementById('days');
-      const totalDaysEl = document.getElementById('totalDays');
       const minutesEl = document.getElementById('minutes');
       const secondsEl = document.getElementById('seconds');
 
@@ -558,7 +547,6 @@
         const startDay = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
 
         const diffMs = Math.max(0, now - startDate);
-        const totalDays = Math.max(0, Math.floor((today - startDay) / (1000 * 60 * 60 * 24)));
 
         let months =
           (today.getFullYear() - startDay.getFullYear()) * 12 +
@@ -584,7 +572,6 @@
 
         monthsEl.textContent = months;
         daysEl.textContent = days;
-        totalDaysEl.textContent = totalDays;
         minutesEl.textContent = String(minutes).padStart(2, '0');
         secondsEl.textContent = String(seconds).padStart(2, '0');
       }
