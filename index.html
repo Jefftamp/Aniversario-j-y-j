@@ -343,7 +343,6 @@
       background: var(--wine);
     }
 
-    /* Corazón inflable y 100 razones */
     .reasons-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -460,11 +459,21 @@
     }
 
     .closing {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
       text-align: center;
       padding: 34px 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .closing.revealed {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .closing-sub {
@@ -919,7 +928,17 @@
       const countEl = document.getElementById('inflateCount');
       const listEl = document.getElementById('reasonsList');
       const revealAllBtn = document.getElementById('revealAllBtn');
+      const closingEl = document.getElementById('finalClosing');
       let shown = 0;
+
+      function revealFinalLove(shouldScroll) {
+        closingEl.classList.add('revealed');
+        if (shouldScroll) {
+          setTimeout(() => {
+            closingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        }
+      }
 
       function appendReason(index) {
         const li = document.createElement('li');
@@ -936,7 +955,6 @@
 
       function updateHeartVisual() {
         const ratio = shown / reasons.length;
-        const scale = 1 + ratio * 1.15;
         const fontSize = 3.4 + ratio * 2.2;
         heartBtn.style.fontSize = fontSize.toFixed(2) + 'rem';
         heartBtn.style.transform = ratio > 0 ? 'scale(1.06)' : 'scale(1)';
@@ -945,6 +963,7 @@
         if (shown >= reasons.length) {
           heartBtn.textContent = '❤';
           countEl.textContent = '100 / 100 · Completado';
+          revealFinalLove(true);
         }
       }
 
@@ -955,7 +974,7 @@
           updateHeartVisual();
           listEl.scrollTop = listEl.scrollHeight;
         } else {
-          document.getElementById('finalClosing').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          revealFinalLove(true);
         }
       });
 
