@@ -343,6 +343,7 @@
       background: var(--wine);
     }
 
+    /* Playlist sin miniaturas */
     .playlist-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -406,27 +407,9 @@
       flex-wrap: wrap;
     }
 
-    .playlist-player-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #1d1514;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .playlist-player-wrap iframe,
-    .playlist-player-wrap > div {
-      width: 100% !important;
-      height: 100% !important;
-      display: block;
-    }
-
     .track-list {
       list-style: none;
-      max-height: 320px;
+      max-height: 340px;
       overflow-y: auto;
       background: var(--bg-cream);
       border: 1px solid var(--border);
@@ -702,7 +685,7 @@
       white-space: nowrap;
     }
 
-    #yt-bg-player {
+    .hidden-yt-slot {
       position: fixed;
       width: 1px;
       height: 1px;
@@ -822,10 +805,6 @@
           </div>
         </div>
 
-        <div class="playlist-player-wrap">
-          <div id="yt-playlist-player"></div>
-        </div>
-
         <ul class="track-list" id="trackList" aria-label="Lista de canciones"></ul>
       </section>
 
@@ -868,7 +847,8 @@
     <button type="button" class="music-btn" id="musicToggleBtn">Pausar</button>
   </div>
 
-  <div id="yt-bg-player"></div>
+  <div id="yt-bg-player" class="hidden-yt-slot"></div>
+  <div id="yt-playlist-player" class="hidden-yt-slot"></div>
 
   <script>
     (function () {
@@ -1180,18 +1160,18 @@
     const START_SECONDS = 53;
 
     const PLAYLIST_SONGS = [
-      { title: 'Creo en Ti', artist: 'Reik', videoId: '7l7nO6vJ2s8', start: 0 },
-      { title: 'ADMV', artist: 'Maluma', videoId: 'x3b2M2a2z3Y', start: 0 },
-      { title: 'Tu Jardín con Enanitos', artist: 'Melendi', videoId: '1hB2K3m4N5o', start: 0 },
-      { title: 'La Promesa', artist: 'Melendi', videoId: '2pQ3R4s5T6u', start: 0 },
-      { title: 'Luna de Miel', artist: 'Elena Rose', videoId: '3vW4X5y6Z7a', start: 0 },
-      { title: 'No Hay Nadie Más', artist: 'Sebastián Yatra', videoId: '4bC5D6e7F8g', start: 0 },
-      { title: 'Por Primera Vez', artist: 'Camilo', videoId: '5hI6J7k8L9m', start: 0 },
-      { title: 'Sabes', artist: 'Reik', videoId: '6nO7P8q9R0s', start: 0 },
-      { title: 'Y Tú De Qué Vas', artist: 'Franco De Vita', videoId: '7tU8V9w0X1y', start: 0 },
-      { title: 'Te Voy a Amar', artist: 'Axel', videoId: '8zA9B0c1D2e', start: 0 },
-      { title: 'Coleccionista de Canciones', artist: 'Camila', videoId: '9fG0H1i2J3k', start: 0 },
-      { title: 'Volví a Nacer', artist: 'Carlos Vives', videoId: '0lM1N2o3P4q', start: 0 }
+      { title: 'Creo en Ti', artist: 'Reik', videoId: 'LcKVOWOdFvY', start: 0 },
+      { title: 'ADMV', artist: 'Maluma', videoId: 'iP6VZ6T2qG4', start: 0 },
+      { title: 'Tu Jardín de Enanitos', artist: 'Melendi', videoId: '_-i67FijpLk', start: 0 },
+      { title: 'La Promesa', artist: 'Melendi', videoId: 'w8SOcXfnQ_8', start: 0 },
+      { title: 'Luna de Miel', artist: 'Elena Rose', videoId: '3IdVUvbK4m8', start: 0 },
+      { title: 'No Hay Nadie Más', artist: 'Sebastián Yatra', videoId: 'WWDfFrbvn_M', start: 0 },
+      { title: 'Por Primera Vez', artist: 'Camilo', videoId: '7AlqmuDc4gg', start: 0 },
+      { title: 'Sabes', artist: 'Reik', videoId: 'tNTbzidfsNQ', start: 0 },
+      { title: 'Tú De Qué Vas', artist: 'Franco De Vita', videoId: '_Zw2bp7PSR8', start: 0 },
+      { title: 'Te Voy a Amar', artist: 'Axel', videoId: 'AaJ09SPAym8', start: 0 },
+      { title: 'Coleccionista de Canciones', artist: 'Camila', videoId: 'xW9fPs5lPUc', start: 0 },
+      { title: 'Volví a Nacer', artist: 'Carlos Vives', videoId: 'EYtOWu2XpDs', start: 0 }
     ];
 
     let bgPlayer = null;
