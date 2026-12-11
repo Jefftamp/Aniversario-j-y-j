@@ -213,12 +213,30 @@
       margin: 0 auto 24px;
     }
 
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .counter-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 12px;
       max-width: 340px;
       margin: 0 auto;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .counter-row-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .counter-row-center .counter-box {
+      width: calc(50% - 6px);
     }
 
     .counter-box {
@@ -345,7 +363,6 @@
       background: var(--wine);
     }
 
-    /* Playlist sin miniaturas */
     .playlist-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -730,22 +747,34 @@
         <div class="date-badge">Desde el 12 de diciembre de 2025</div>
         <blockquote class="quote">“En la simplicidad está la magia.”</blockquote>
 
-        <div class="counter-grid" aria-label="Tiempo juntos">
-          <div class="counter-box">
-            <div class="counter-num" id="months">0</div>
-            <div class="counter-label">Meses</div>
+        <div class="counter-layout" aria-label="Tiempo juntos">
+          <div class="counter-row">
+            <div class="counter-box">
+              <div class="counter-num" id="months">0</div>
+              <div class="counter-label">Meses</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="days">0</div>
+              <div class="counter-label">Días</div>
+            </div>
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="days">0</div>
-            <div class="counter-label">Días</div>
+
+          <div class="counter-row-center">
+            <div class="counter-box">
+              <div class="counter-num" id="hours">00</div>
+              <div class="counter-label">Horas</div>
+            </div>
           </div>
-          <div class="counter-box">
-            <div class="counter-num" id="minutes">0</div>
-            <div class="counter-label">Minutos</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-num" id="seconds">0</div>
-            <div class="counter-label">Segundos</div>
+
+          <div class="counter-row">
+            <div class="counter-box">
+              <div class="counter-num" id="minutes">00</div>
+              <div class="counter-label">Minutos</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="seconds">00</div>
+              <div class="counter-label">Segundos</div>
+            </div>
           </div>
         </div>
       </header>
@@ -836,6 +865,7 @@
       const startDate = new Date(2025, 11, 12, 0, 0, 0);
       const monthsEl = document.getElementById('months');
       const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
       const minutesEl = document.getElementById('minutes');
       const secondsEl = document.getElementById('seconds');
 
@@ -867,9 +897,11 @@
         const totalSeconds = Math.floor(diffMs / 1000);
         const seconds = totalSeconds % 60;
         const minutes = Math.floor(totalSeconds / 60) % 60;
+        const hours = Math.floor(totalSeconds / 3600) % 24;
 
         monthsEl.textContent = months;
         daysEl.textContent = days;
+        hoursEl.textContent = String(hours).padStart(2, '0');
         minutesEl.textContent = String(minutes).padStart(2, '0');
         secondsEl.textContent = String(seconds).padStart(2, '0');
       }
