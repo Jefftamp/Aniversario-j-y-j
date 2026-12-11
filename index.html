@@ -36,7 +36,7 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 36px 18px 92px;
+      padding: 36px 18px 96px;
     }
 
     .letter-card {
@@ -343,6 +343,168 @@
       background: var(--wine);
     }
 
+    .playlist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 28px rgba(92, 31, 43, 0.05);
+    }
+
+    .playlist-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .playlist-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 5.5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--wine);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .playlist-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .now-playing-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .now-playing-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--wine);
+    }
+
+    .now-playing-artist {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .playlist-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .playlist-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1d1514;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .playlist-player-wrap iframe,
+    .playlist-player-wrap > div {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    .track-list {
+      list-style: none;
+      max-height: 320px;
+      overflow-y: auto;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      border-bottom: 1px solid rgba(230, 220, 208, 0.55);
+    }
+
+    .track-item:last-child {
+      border-bottom: 0;
+    }
+
+    .track-item:hover {
+      background: rgba(92, 31, 43, 0.06);
+    }
+
+    .track-item.active {
+      background: rgba(92, 31, 43, 0.12);
+    }
+
+    .track-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .track-idx {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--wine-soft);
+      min-width: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-texts {
+      min-width: 0;
+    }
+
+    .track-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-item.active .track-name {
+      color: var(--wine);
+    }
+
+    .track-artist {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--wine);
+      white-space: nowrap;
+    }
+
     .reasons-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -641,6 +803,32 @@
         </div>
       </section>
 
+      <section class="playlist-card" id="playlistSection" aria-label="Playlist para ti">
+        <div class="playlist-header">
+          <div class="tag">20♾️</div>
+          <h2 class="playlist-title">Nuestra Playlist</h2>
+          <p class="playlist-sub">Elige la canción que quieras escuchar mientras “Hasta Ese Día” queda de fondo.</p>
+        </div>
+
+        <div class="now-playing-box">
+          <div class="now-playing-info">
+            <div class="now-playing-title" id="plCurrentTitle">Creo en Ti</div>
+            <div class="now-playing-artist" id="plCurrentArtist">Reik · Fondo: “Hasta Ese Día” — Lasso</div>
+          </div>
+          <div class="playlist-controls">
+            <button type="button" class="ui-btn" id="plPrevBtn">← Ant.</button>
+            <button type="button" class="ui-btn primary" id="plToggleBtn">Reproducir</button>
+            <button type="button" class="ui-btn" id="plNextBtn">Sig. →</button>
+          </div>
+        </div>
+
+        <div class="playlist-player-wrap">
+          <div id="yt-playlist-player"></div>
+        </div>
+
+        <ul class="track-list" id="trackList" aria-label="Lista de canciones"></ul>
+      </section>
+
       <section class="reasons-card" id="reasonsSection" aria-label="100 razones para amarte">
         <div class="tag">20♾️</div>
         <h2 class="reasons-title">100 razones para amarte</h2>
@@ -676,8 +864,8 @@
   </main>
 
   <div class="music-bar" id="musicBar" role="region" aria-label="Música de fondo">
-    <span class="music-label" id="musicStatus">♪ “Hasta Ese Día” — Lasso (desde 00:53)</span>
-    <button type="button" class="music-btn" id="musicToggleBtn">Reproducir</button>
+    <span class="music-label" id="musicStatus">♪ Fondo: “Hasta Ese Día” — Lasso (00:53)</span>
+    <button type="button" class="music-btn" id="musicToggleBtn">Pausar</button>
   </div>
 
   <div id="yt-bg-player"></div>
@@ -988,17 +1176,125 @@
       });
     })();
 
-    let ytPlayer = null;
-    let isPlaying = false;
+    const LASSO_VIDEO_ID = '-aErzz-5zfI';
     const START_SECONDS = 53;
+
+    const PLAYLIST_SONGS = [
+      { title: 'Creo en Ti', artist: 'Reik', videoId: '7l7nO6vJ2s8', start: 0 },
+      { title: 'ADMV', artist: 'Maluma', videoId: 'x3b2M2a2z3Y', start: 0 },
+      { title: 'Tu Jardín con Enanitos', artist: 'Melendi', videoId: '1hB2K3m4N5o', start: 0 },
+      { title: 'La Promesa', artist: 'Melendi', videoId: '2pQ3R4s5T6u', start: 0 },
+      { title: 'Luna de Miel', artist: 'Elena Rose', videoId: '3vW4X5y6Z7a', start: 0 },
+      { title: 'No Hay Nadie Más', artist: 'Sebastián Yatra', videoId: '4bC5D6e7F8g', start: 0 },
+      { title: 'Por Primera Vez', artist: 'Camilo', videoId: '5hI6J7k8L9m', start: 0 },
+      { title: 'Sabes', artist: 'Reik', videoId: '6nO7P8q9R0s', start: 0 },
+      { title: 'Y Tú De Qué Vas', artist: 'Franco De Vita', videoId: '7tU8V9w0X1y', start: 0 },
+      { title: 'Te Voy a Amar', artist: 'Axel', videoId: '8zA9B0c1D2e', start: 0 },
+      { title: 'Coleccionista de Canciones', artist: 'Camila', videoId: '9fG0H1i2J3k', start: 0 },
+      { title: 'Volví a Nacer', artist: 'Carlos Vives', videoId: '0lM1N2o3P4q', start: 0 }
+    ];
+
+    let bgPlayer = null;
+    let plPlayer = null;
+    let bgPlaying = false;
+    let plPlaying = false;
+    let currentTrackIdx = 0;
 
     const tagScript = document.createElement('script');
     tagScript.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(tagScript);
 
+    function duckBackgroundMusic(shouldDuck) {
+      if (!bgPlayer || typeof bgPlayer.setVolume !== 'function') return;
+      bgPlayer.setVolume(shouldDuck ? 18 : 100);
+    }
+
+    function updateBgUI(playing) {
+      const btn = document.getElementById('musicToggleBtn');
+      const status = document.getElementById('musicStatus');
+      if (playing) {
+        btn.textContent = 'Pausar';
+        status.textContent = '♪ Fondo: “Hasta Ese Día” — Lasso';
+      } else {
+        btn.textContent = 'Reproducir';
+        status.textContent = '♪ Fondo pausado: “Hasta Ese Día”';
+      }
+    }
+
+    function renderPlaylistUI() {
+      const listEl = document.getElementById('trackList');
+      const titleEl = document.getElementById('plCurrentTitle');
+      const artistEl = document.getElementById('plCurrentArtist');
+      const toggleBtn = document.getElementById('plToggleBtn');
+
+      const currentTrack = PLAYLIST_SONGS[currentTrackIdx];
+      if (currentTrack) {
+        titleEl.textContent = currentTrack.title;
+        artistEl.textContent = currentTrack.artist + ' · Fondo: “Hasta Ese Día” — Lasso';
+      }
+      toggleBtn.textContent = plPlaying ? 'Pausar' : 'Reproducir';
+
+      listEl.innerHTML = '';
+      PLAYLIST_SONGS.forEach((song, idx) => {
+        const li = document.createElement('li');
+        li.className = 'track-item' + (idx === currentTrackIdx ? ' active' : '');
+
+        const meta = document.createElement('div');
+        meta.className = 'track-meta';
+
+        const idxSpan = document.createElement('span');
+        idxSpan.className = 'track-idx';
+        idxSpan.textContent = String(idx + 1).padStart(2, '0');
+
+        const texts = document.createElement('div');
+        texts.className = 'track-texts';
+
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'track-name';
+        nameDiv.textContent = song.title;
+
+        const artistDiv = document.createElement('div');
+        artistDiv.className = 'track-artist';
+        artistDiv.textContent = song.artist;
+
+        texts.appendChild(nameDiv);
+        texts.appendChild(artistDiv);
+        meta.appendChild(idxSpan);
+        meta.appendChild(texts);
+
+        const badge = document.createElement('span');
+        badge.className = 'track-badge';
+        badge.textContent = idx === currentTrackIdx && plPlaying ? '♪ Sonando' : 'Elegir';
+
+        li.appendChild(meta);
+        li.appendChild(badge);
+
+        li.addEventListener('click', () => {
+          selectAndPlayTrack(idx);
+        });
+
+        listEl.appendChild(li);
+      });
+    }
+
+    function selectAndPlayTrack(idx) {
+      if (!PLAYLIST_SONGS.length) return;
+      currentTrackIdx = (idx + PLAYLIST_SONGS.length) % PLAYLIST_SONGS.length;
+      const track = PLAYLIST_SONGS[currentTrackIdx];
+      renderPlaylistUI();
+      duckBackgroundMusic(true);
+
+      if (plPlayer && typeof plPlayer.loadVideoById === 'function') {
+        plPlayer.loadVideoById({
+          videoId: track.videoId,
+          startSeconds: track.start || 0
+        });
+      }
+    }
+
     window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('yt-bg-player', {
-        videoId: '-aErzz-5zfI',
+      bgPlayer = new YT.Player('yt-bg-player', {
+        videoId: LASSO_VIDEO_ID,
         playerVars: {
           start: START_SECONDS,
           rel: 0,
@@ -1006,16 +1302,43 @@
         },
         events: {
           onStateChange: function (event) {
-            const btn = document.getElementById('musicToggleBtn');
-            const status = document.getElementById('musicStatus');
             if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              btn.textContent = 'Pausar';
-              status.textContent = '♪ Sonando: “Hasta Ese Día” — Lasso';
+              bgPlaying = true;
+              updateBgUI(true);
             } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-              isPlaying = false;
-              btn.textContent = 'Reproducir';
-              status.textContent = '♪ Pausado — “Hasta Ese Día”';
+              bgPlaying = false;
+              updateBgUI(false);
+            }
+          }
+        }
+      });
+
+      const firstTrack = PLAYLIST_SONGS[0];
+      plPlayer = new YT.Player('yt-playlist-player', {
+        videoId: firstTrack.videoId,
+        playerVars: {
+          start: firstTrack.start || 0,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              plPlaying = true;
+              duckBackgroundMusic(true);
+              renderPlaylistUI();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              plPlaying = false;
+              duckBackgroundMusic(false);
+              renderPlaylistUI();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              if (currentTrackIdx + 1 < PLAYLIST_SONGS.length) {
+                selectAndPlayTrack(currentTrackIdx + 1);
+              } else {
+                plPlaying = false;
+                duckBackgroundMusic(false);
+                renderPlaylistUI();
+              }
             }
           }
         }
@@ -1023,14 +1346,34 @@
     };
 
     document.getElementById('musicToggleBtn').addEventListener('click', function () {
-      if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-      if (!isPlaying) {
-        ytPlayer.seekTo(START_SECONDS, true);
-        ytPlayer.playVideo();
+      if (!bgPlayer || typeof bgPlayer.playVideo !== 'function') return;
+      if (!bgPlaying) {
+        bgPlayer.playVideo();
       } else {
-        ytPlayer.pauseVideo();
+        bgPlayer.pauseVideo();
       }
     });
+
+    document.getElementById('plToggleBtn').addEventListener('click', function () {
+      if (!plPlayer || typeof plPlayer.playVideo !== 'function') return;
+      if (!plPlaying) {
+        duckBackgroundMusic(true);
+        plPlayer.playVideo();
+      } else {
+        plPlayer.pauseVideo();
+        duckBackgroundMusic(false);
+      }
+    });
+
+    document.getElementById('plPrevBtn').addEventListener('click', function () {
+      selectAndPlayTrack(currentTrackIdx - 1);
+    });
+
+    document.getElementById('plNextBtn').addEventListener('click', function () {
+      selectAndPlayTrack(currentTrackIdx + 1);
+    });
+
+    renderPlaylistUI();
 
     (function () {
       const SECRET_CODE = '1225';
@@ -1046,9 +1389,10 @@
           msg.textContent = '';
           unlocked.classList.add('revealed');
           musicBar.classList.add('visible');
-          if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-            ytPlayer.seekTo(START_SECONDS, true);
-            ytPlayer.playVideo();
+          if (bgPlayer && typeof bgPlayer.playVideo === 'function') {
+            bgPlayer.setVolume(100);
+            bgPlayer.seekTo(START_SECONDS, true);
+            bgPlayer.playVideo();
           }
           unlocked.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
