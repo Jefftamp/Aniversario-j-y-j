@@ -378,28 +378,28 @@
       background: var(--bg-cream);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 16px;
       margin-bottom: 14px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
     .now-playing-info {
-      min-width: 0;
-      flex: 1;
+      width: 100%;
     }
 
     .now-playing-title {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 600;
       color: var(--wine);
     }
 
     .now-playing-artist {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -408,6 +408,8 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
+      width: 100%;
     }
 
     .track-list {
@@ -785,8 +787,8 @@
           </div>
           <div class="playlist-controls">
             <button type="button" class="ui-btn" id="plPrevBtn">← Ant.</button>
-            <button type="button" class="ui-btn primary" id="plToggleBtn">Reproducir</button>
             <button type="button" class="ui-btn" id="plNextBtn">Sig. →</button>
+            <button type="button" class="ui-btn primary" id="plToggleBtn">Reproducir</button>
           </div>
         </div>
 
