@@ -420,6 +420,24 @@
       color: var(--muted);
     }
 
+    .progress-wrap {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--wine);
+      cursor: pointer;
+    }
+
     .playlist-controls {
       display: flex;
       gap: 8px;
@@ -664,16 +682,6 @@
       color: var(--muted);
     }
 
-    .hidden-yt-slot {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
-
     @media (max-width: 600px) {
       .slide-controls {
         flex-direction: column;
@@ -808,6 +816,13 @@
             <div class="now-playing-title" id="plCurrentTitle">Hasta Ese Día</div>
             <div class="now-playing-artist" id="plCurrentArtist">Lasso</div>
           </div>
+
+          <div class="progress-wrap">
+            <span id="plTimeElapsed">0:00</span>
+            <input type="range" id="plSeekBar" class="progress-bar" min="0" max="100" value="0" aria-label="Progreso de la canción" />
+            <span id="plTimeTotal">0:00</span>
+          </div>
+
           <div class="playlist-controls">
             <button type="button" class="ui-btn" id="plPrevBtn">← Ant.</button>
             <button type="button" class="ui-btn" id="plNextBtn">Sig. →</button>
@@ -852,7 +867,7 @@
     </div>
   </main>
 
-  <div id="yt-playlist-player" class="hidden-yt-slot"></div>
+  <audio id="audioPlayer" preload="none"></audio>
 
   <script>
     (function () {
@@ -1164,44 +1179,52 @@
     })();
 
     const PLAYLIST_SONGS = [
-      { title: 'Hasta Ese Día', artist: 'Lasso', videoId: '-aErzz-5zfI', src: 'audio/01-hasta-ese-dia.mp3', start: 0 },
-      { title: 'Creo en Ti', artist: 'Reik', videoId: 'LcKVOWOdFvY', src: 'audio/02-creo-en-ti.mp3', start: 0 },
-      { title: 'ADMV', artist: 'Maluma', videoId: 'iP6VZ6T2qG4', src: 'audio/03-admv.mp3', start: 0 },
-      { title: 'Tu Jardín de Enanitos', artist: 'Melendi', videoId: '_-i67FijpLk', src: 'audio/04-tu-jardin-de-enanitos.mp3', start: 0 },
-      { title: 'La Promesa', artist: 'Melendi', videoId: 'w8SOcXfnQ_8', src: 'audio/05-la-promesa.mp3', start: 0 },
-      { title: 'Luna de Miel', artist: 'Elena Rose', videoId: '3IdVUvbK4m8', src: 'audio/06-luna-de-miel.mp3', start: 0 },
-      { title: 'No Hay Nadie Más', artist: 'Sebastián Yatra', videoId: 'WWDfFrbvn_M', src: 'audio/07-no-hay-nadie-mas.mp3', start: 0 },
-      { title: 'Por Primera Vez', artist: 'Camilo', videoId: '7AlqmuDc4gg', src: 'audio/08-por-primera-vez.mp3', start: 0 },
-      { title: 'Sabes', artist: 'Reik', videoId: 'tNTbzidfsNQ', src: 'audio/09-sabes.mp3', start: 0 },
-      { title: 'Tú De Qué Vas', artist: 'Franco De Vita', videoId: '_Zw2bp7PSR8', src: 'audio/10-tu-de-que-vas.mp3', start: 0 },
-      { title: 'Te Voy a Amar', artist: 'Axel', videoId: 'AaJ09SPAym8', src: 'audio/11-te-voy-a-amar.mp3', start: 0 },
-      { title: 'Coleccionista de Canciones', artist: 'Camila', videoId: 'xW9fPs5lPUc', src: 'audio/12-coleccionista-de-canciones.mp3', start: 0 },
-      { title: 'Volví a Nacer', artist: 'Carlos Vives', videoId: 'EYtOWu2XpDs', src: 'audio/13-volvi-a-nacer.mp3', start: 0 },
-      { title: 'A Thousand Years', artist: 'Christina Perri', videoId: 'NZGHXy1IAHM', src: 'audio/14-a-thousand-years.mp3', start: 8 },
-      { title: 'Photograph', artist: 'Ed Sheeran', videoId: 'HpphFd_mzXE', src: 'audio/15-photograph.mp3', start: 0 },
-      { title: 'Hasta Mi Final', artist: 'Il Divo', videoId: 'irdQSKly9Vs', src: 'audio/16-hasta-mi-final.mp3', start: 0 }
+      { title: 'Hasta Ese Día', artist: 'Lasso', src: '01-hasta-ese-dia.mp3', start: 0 },
+      { title: 'Creo en Ti', artist: 'Reik', src: '02-creo-en-ti.mp3', start: 0 },
+      { title: 'ADMV', artist: 'Maluma', src: '03-admv.mp3', start: 0 },
+      { title: 'Tu Jardín de Enanitos', artist: 'Melendi', src: '04-tu-jardin-de-enanitos.mp3', start: 0 },
+      { title: 'La Promesa', artist: 'Melendi', src: '05-la-promesa.mp3', start: 0 },
+      { title: 'Luna de Miel', artist: 'Elena Rose', src: '06-luna-de-miel.mp3', start: 0 },
+      { title: 'No Hay Nadie Más', artist: 'Sebastián Yatra', src: '07-no-hay-nadie-mas.mp3', start: 0 },
+      { title: 'Por Primera Vez', artist: 'Camilo', src: '08-por-primera-vez.mp3', start: 0 },
+      { title: 'Sabes', artist: 'Reik', src: '09-sabes.mp3', start: 0 },
+      { title: 'Tú De Qué Vas', artist: 'Franco De Vita', src: '10-tu-de-que-vas.mp3', start: 0 },
+      { title: 'Te Voy a Amar', artist: 'Axel', src: '11-te-voy-a-amar.mp3', start: 0 },
+      { title: 'Coleccionista de Canciones', artist: 'Camila', src: '12-coleccionista-de-canciones.mp3', start: 0 },
+      { title: 'Volví a Nacer', artist: 'Carlos Vives', src: '13-volvi-a-nacer.mp3', start: 0 },
+      { title: 'A Thousand Years', artist: 'Christina Perri', src: '14-mil-años.mp3', start: 8 },
+      { title: 'Photograph', artist: 'Ed Sheeran', src: '15-fotografía.mp3', start: 0 },
+      { title: 'Hasta Mi Final', artist: 'Il Divo', src: '16-hasta-mi-final.mp3', start: 0 }
     ];
 
-    let plPlayer = null;
-    let plPlaying = false;
-    let currentTrackIdx = 0;
+    const audioEl = document.getElementById('audioPlayer');
+    const seekBar = document.getElementById('plSeekBar');
+    const timeElapsedEl = document.getElementById('plTimeElapsed');
+    const timeTotalEl = document.getElementById('plTimeTotal');
 
-    const tagScript = document.createElement('script');
-    tagScript.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tagScript);
+    let currentTrackIdx = 0;
+    let isTrackLoaded = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
 
     function renderPlaylistUI() {
       const listEl = document.getElementById('trackList');
       const titleEl = document.getElementById('plCurrentTitle');
       const artistEl = document.getElementById('plCurrentArtist');
       const toggleBtn = document.getElementById('plToggleBtn');
+      const isPlaying = !audioEl.paused && !audioEl.ended && audioEl.currentTime > 0;
 
       const currentTrack = PLAYLIST_SONGS[currentTrackIdx];
       if (currentTrack) {
         titleEl.textContent = currentTrack.title;
         artistEl.textContent = currentTrack.artist;
       }
-      toggleBtn.textContent = plPlaying ? 'Pausar' : 'Reproducir';
+      toggleBtn.textContent = isPlaying ? 'Pausar' : 'Reproducir';
 
       listEl.innerHTML = '';
       PLAYLIST_SONGS.forEach((song, idx) => {
@@ -1233,7 +1256,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'track-badge';
-        badge.textContent = idx === currentTrackIdx && plPlaying ? '♪ Sonando' : 'Elegir';
+        badge.textContent = idx === currentTrackIdx && isPlaying ? '♪ Sonando' : 'Elegir';
 
         li.appendChild(meta);
         li.appendChild(badge);
@@ -1246,56 +1269,69 @@
       });
     }
 
-    function selectAndPlayTrack(idx) {
+    function loadTrack(idx, autoPlay) {
       if (!PLAYLIST_SONGS.length) return;
       currentTrackIdx = (idx + PLAYLIST_SONGS.length) % PLAYLIST_SONGS.length;
       const track = PLAYLIST_SONGS[currentTrackIdx];
-      renderPlaylistUI();
 
-      if (plPlayer && typeof plPlayer.loadVideoById === 'function') {
-        plPlayer.loadVideoById({
-          videoId: track.videoId,
-          startSeconds: track.start || 0
-        });
+      audioEl.src = track.src;
+      isTrackLoaded = true;
+      seekBar.value = 0;
+      timeElapsedEl.textContent = '0:00';
+      timeTotalEl.textContent = '0:00';
+
+      const onMetadata = () => {
+        if (track.start && track.start > 0 && track.start < audioEl.duration) {
+          audioEl.currentTime = track.start;
+        }
+        timeTotalEl.textContent = formatTime(audioEl.duration);
+        audioEl.removeEventListener('loadedmetadata', onMetadata);
+      };
+      audioEl.addEventListener('loadedmetadata', onMetadata);
+
+      if (autoPlay) {
+        audioEl.play().catch(() => {});
       }
+      renderPlaylistUI();
     }
 
-    window.onYouTubeIframeAPIReady = function () {
-      const firstTrack = PLAYLIST_SONGS[0];
-      plPlayer = new YT.Player('yt-playlist-player', {
-        videoId: firstTrack.videoId,
-        playerVars: {
-          start: firstTrack.start || 0,
-          rel: 0,
-          playsinline: 1
-        },
-        events: {
-          onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              plPlaying = true;
-              renderPlaylistUI();
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              plPlaying = false;
-              renderPlaylistUI();
-            } else if (event.data === YT.PlayerState.ENDED) {
-              if (currentTrackIdx + 1 < PLAYLIST_SONGS.length) {
-                selectAndPlayTrack(currentTrackIdx + 1);
-              } else {
-                plPlaying = false;
-                renderPlaylistUI();
-              }
-            }
-          }
-        }
-      });
-    };
+    function selectAndPlayTrack(idx) {
+      loadTrack(idx, true);
+    }
+
+    audioEl.addEventListener('play', renderPlaylistUI);
+    audioEl.addEventListener('pause', renderPlaylistUI);
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.duration) return;
+      const pct = (audioEl.currentTime / audioEl.duration) * 100;
+      seekBar.value = pct;
+      timeElapsedEl.textContent = formatTime(audioEl.currentTime);
+      timeTotalEl.textContent = formatTime(audioEl.duration);
+    });
+
+    audioEl.addEventListener('ended', () => {
+      if (currentTrackIdx + 1 < PLAYLIST_SONGS.length) {
+        selectAndPlayTrack(currentTrackIdx + 1);
+      } else {
+        renderPlaylistUI();
+      }
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (!audioEl.duration) return;
+      audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+    });
 
     document.getElementById('plToggleBtn').addEventListener('click', function () {
-      if (!plPlayer || typeof plPlayer.playVideo !== 'function') return;
-      if (!plPlaying) {
-        plPlayer.playVideo();
+      if (!isTrackLoaded) {
+        loadTrack(currentTrackIdx, true);
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
       } else {
-        plPlayer.pauseVideo();
+        audioEl.pause();
       }
     });
 
